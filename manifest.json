@@ -1,0 +1,10 @@
+{
+  "id": "shadowsync",
+  "name": "ShadowSync",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Keeps a ShadowSync engagement vault synced and shows its sync status, launches Claude Code, Codex or a recorded terminal, shows who on the team is doing what, and reads command logs and captured output.",
+  "author": "Mateo Valenzuela",
+  "authorUrl": "https://github.com/MateoV101",
+  "isDesktopOnly": true
+}

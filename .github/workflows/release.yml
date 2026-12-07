@@ -1,0 +1,25 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions: { contents: write, id-token: write, attestations: write }
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: { persist-credentials: false }
+      - name: check the tag matches manifest.json
+        run: |
+          test "${GITHUB_REF_NAME#v}" = "$(sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' manifest.json)"
+      - name: build
+        run: scripts/release.sh dist/release
+      - name: attest
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
+        with: { subject-path: "dist/release/*" }
+      - name: publish
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          pre=
+          case "$GITHUB_REF_NAME" in *-*) pre=--prerelease ;; esac
+          gh release create "$GITHUB_REF_NAME" dist/release/* $pre --title "ShadowSync plugin ${GITHUB_REF_NAME#v}" --notes "See CHANGELOG.md for what changed."

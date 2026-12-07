@@ -1,0 +1,21 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: { persist-credentials: false }
+      - name: syntax
+        run: node --check main.js
+      - name: manifest and versions agree
+        run: |
+          v=$(node -p 'require("./manifest.json").version')
+          m=$(node -p 'require("./manifest.json").minAppVersion')
+          test "$(node -p "require('./versions.json')['$v']")" = "$m"
+      - name: release build
+        run: scripts/release.sh "$RUNNER_TEMP/release"

@@ -1,0 +1,10 @@
+name: Idea or question
+description: A feature idea, or a question the docs don't answer.
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help
+      description: The problem first, then the idea.
+    validations:
+      required: true

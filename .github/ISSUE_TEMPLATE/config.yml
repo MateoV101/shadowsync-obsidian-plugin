@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/MateoV101/shadowsync-obsidian-plugin/security/advisories/new
+    about: Report vulnerabilities privately, not in an issue.
+  - name: Documentation
+    url: https://mateov101.github.io/shadowsync-docs/
+    about: Install, quickstarts, guides and reference.
